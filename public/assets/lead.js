@@ -33,12 +33,12 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && modal && !modal.hidden) closeModal(); });
   if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var data = new FormData(form), nome = String(data.get('nome') || '').trim(), telefone = String(data.get('telefone') || '').trim(), interesse = String(data.get('interesse') || '').trim();
+    var data = new FormData(form), nome = String(data.get('nome') || '').trim(), telefone = String(data.get('telefone') || '').trim();
     if (!nome || !telefone) { if (error) error.textContent = 'Informe seu nome e seu WhatsApp para continuar.'; return; }
-    var message = ['Olá! Vim pelo site da Ponte São João e gostaria de agendar uma avaliação.', 'Nome: ' + nome, 'WhatsApp: ' + telefone, interesse ? 'Como posso ajudar: ' + interesse : ''].filter(Boolean).join('\n');
+    var message = ['Olá! Vim pelo site da Ponte São João e gostaria de agendar uma avaliação.', 'Nome: ' + nome, 'WhatsApp: ' + telefone].filter(Boolean).join('\n');
     var destination = new URL(currentHref); destination.search = '?text=' + encodeURIComponent(message);
     var landing = paginaOrigem();
-    enviar({ token: TOKEN, nome: nome, telefone: telefone, interesse: interesse, pagina: landing, origem: origemDe(landing), evento: 'whatsapp_form_submit', canal: 'whatsapp', placement: currentPlacement, destino: destination.toString() });
+    enviar({ token: TOKEN, nome: nome, telefone: telefone, pagina: landing, origem: origemDe(landing), evento: 'whatsapp_form_submit', canal: 'whatsapp', placement: currentPlacement, destino: destination.toString() });
     window.open(destination.toString(), '_blank', 'noopener,noreferrer'); form.reset(); closeModal();
   });
   document.addEventListener('click', function (ev) {
